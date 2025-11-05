@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Github, ExternalLink } from "lucide-react"
+import { Github, ExternalLink, Globe } from "lucide-react"
 import Link from "next/link"
 import { trackCustomButton } from "@/lib/click_analytics"
 
@@ -18,6 +18,7 @@ const projects = [
     tags: ["Next.js", "Python", "FastAPI", "Tailwind CSS", "Gemini API", "Notion"],
     demoUrl: "https://promptenhancer.kpatel.site/",
     githubUrl: "",
+    extensionurl:"https://chromewebstore.google.com/detail/nlonkejlmohnncijcfdjfhjliajdbpgo?utm_source=item-share-cb",
     features: [
       "Gemini API integration for Prompt Enhancement according to the user's needs and role",
       "Integrated Notion as CMS for managing blogs and content",
@@ -122,6 +123,19 @@ export default function Projects() {
                       <ExternalLink className="mr-2 h-4 w-4" /> Live
                     </Link>
                   </Button>
+                  {
+                    project.extensionurl && (
+                      <Button size="sm" variant="default" onClick={() => trackCustomButton(`Project: ${project.title} - Chrome Extension`)}>
+                        <Link
+                          href={project.extensionurl}
+                          className="flex items-center"
+                          target="_blank"
+                        >
+                          <Globe className="mr-2 h-4 w-4" /> Chrome Extension
+                        </Link>
+                      </Button>
+                    )
+                  }
                   {
                     project.githubUrl && (
                       <Button size="sm" variant="outline">

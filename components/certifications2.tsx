@@ -32,6 +32,17 @@ const certifications: Certification[]  = [
     certificateUrl: "/OCI_GENAI_eCertificate.pdf",
     color: "bg-gradient-to-r from-neutral-300 to-stone-400 dark:from-slate-500 dark:to-slate-800"
   },
+  {
+    id: 2,
+    title: "Introduction to Internet Of Things",
+    issuer: "NPTEL",
+    date: "October 2023",
+    credentialId: "NPTEL23CS83S549500215",
+    image: "/Nptellogo.png",
+    verifyUrl: "https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL23CS83S54950021520004908",
+    certificateUrl: "/NPTEL23CS83S54950021520004908.pdf",
+    color: "bg-gradient-to-r from-neutral-300 to-stone-400 dark:from-slate-500 dark:to-slate-800"
+  },
 ];
 
 const CertificationsSection = () => {
@@ -118,7 +129,7 @@ const CertificationsSection = () => {
                       <img
                         src={cert.image}
                         alt={cert.title}
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-contain rounded-lg"
                       />
                     </div>
                   </motion.div>
