@@ -1,6 +1,7 @@
 // app/api/analytics/route.ts (App Router)
 import { NextRequest, NextResponse } from 'next/server';
 import { getDeviceInfo, getClientIP } from '@/lib/deviceInfo'
+import { validateAnalyticsPayload, validatePayloadSize } from '@/lib/validation'
 
 interface AnalyticsPayload {
   eventType: 'button_click' | 'certification_verify' | 'certification_view' | 'custom';
@@ -31,8 +32,8 @@ interface DiscordEmbed {
 
 
 export async function POST(request: NextRequest) {
-   const ip = getClientIP(request);
-    const deviceInfo = getDeviceInfo(request);
+  const ip = getClientIP(request);
+  const deviceInfo = getDeviceInfo(request);
   try {
     const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
 
@@ -44,7 +45,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const data: AnalyticsPayload = await request.json();
+    const body = await request.json();
+
+    // Validate payload size to prevent DOS attacks
+    if (!validatePayloadSize(body, 50)) {
+      return NextResponse.json(
+        { error: 'Request payload too large' },
+        { status: 413 }
+      );
+    }
+
+    // Validate and sanitize analytics data
+    const validation = validateAnalyticsPayload(body);
+    if (!validation.valid) {
+      return NextResponse.json(
+        { error: 'Invalid analytics data', details: validation.errors },
+        { status: 400 }
+      );
+    }
+
+    const data = validation.sanitized as AnalyticsPayload;
 
     // Create embed based on event type
     let embed: DiscordEmbed;

@@ -7,7 +7,7 @@ import Header from "@/components/header"
 import { Suspense } from "react"
 import Loading from "@/components/loading"
 import { Analytics } from "@vercel/analytics/next"
-import VisitorTracker  from "@/components/VisitorTracker"
+import VisitorTracker from "@/components/VisitorTracker"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -103,8 +103,13 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
       </head>
       <body className={inter.className}>
-      <Analytics/>
-      <VisitorTracker />
+        <Analytics />
+        <VisitorTracker />
+        {/* 
+          SECURITY NOTE: This JSON-LD structured data is STATIC ONLY.
+          Never add user-generated or dynamic content to this script.
+          All data is hardcoded to prevent injection attacks.
+        */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

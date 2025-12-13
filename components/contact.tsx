@@ -4,10 +4,9 @@ import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Linkedin, CheckCircle } from "lucide-react"
+import { Mail, Phone, MapPin, Linkedin, CheckCircle, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
-import HCaptcha from '@hcaptcha/react-hcaptcha'
 import { useToast } from "@/components/ui/use-toast"
 
 export default function Contact() {
@@ -18,11 +17,7 @@ export default function Contact() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
-  const [hCaptchaToken, setHCaptchaToken] = useState<string | null>(null)
   const { toast } = useToast()
-  const handleHCaptchaVerify = (token: string) => {
-    setHCaptchaToken(token)
-  }
   const handleChange = (e: { target: { id: any; value: any } }) => {
     const { id, value } = e.target
     setFormData(prev => ({
@@ -42,10 +37,19 @@ export default function Contact() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ ...formData, 'h-captcha-response': hCaptchaToken }),
+        body: JSON.stringify(formData),
       })
 
-      const data = await response.json()
+      // Check if response is ok before parsing JSON
+      const contentType = response.headers.get('content-type')
+      let data
+
+      if (contentType && contentType.includes('application/json')) {
+        data = await response.json()
+      } else {
+        const text = await response.text()
+        throw new Error(text || 'Invalid response from server')
+      }
 
       if (response.ok) {
         setIsSuccess(true)
@@ -64,12 +68,15 @@ export default function Contact() {
           message: ''
         })
       } else {
-        throw new Error(data.message || 'Failed to send message')
+        // Handle non-200 responses
+        const errorMessage = data?.message || data?.error?.message || `Failed to send message (${response.status})`
+        throw new Error(errorMessage)
       }
     } catch (error) {
+      setIsSuccess(false)
       toast({
         title: "Error",
-        description: error instanceof Error ? error.message : "Failed to send message",
+        description: error instanceof Error ? error.message : "Failed to send message. Please try again.",
         variant: "destructive",
       })
     } finally {
@@ -217,22 +224,14 @@ export default function Contact() {
                       required
                     />
                   </div>
-                  <HCaptcha
-          sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" // Web3Forms free plan sitekey
-          onVerify={handleHCaptchaVerify}
-          reCaptchaCompat={false}
-        />
                   <Button
                     type="submit"
                     className="w-full"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
-                      <span className="flex items-center gap-2">
-                        <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                        </svg>
+                      <span className="flex items-center justify-center gap-2">
+                        <Loader2 className="h-4 w-4 animate-spin" />
                         Sending...
                       </span>
                     ) : (
