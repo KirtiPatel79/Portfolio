@@ -9,6 +9,22 @@ import Link from "next/link"
 import { trackCustomButton } from "@/lib/click_analytics"
 
 const projects = [
+   {
+    logo: "/",
+
+  title: "TestiWall",
+  description: "An online platform to collect, moderate, and embed customer testimonials on your website.",
+  image: "/testiwall.jpg",
+  tags: ["Next.js", "TypeScript", "Tailwind CSS","PostgreSQL", "Prisma"],
+  demoUrl: "https://testiwall.kpatel.site/",
+  githubUrl: "",
+  features: [
+    "Collect testimonials via shareable forms with customizable fields",
+    "Moderate and approve testimonials before they go live on the main website",
+    "Embed testimonial walls or carousels on any site with theme and layout options",
+    "Project-based organization with public testimonial feeds"
+  ]
+  },
   {
     logo: "/matchwize.svg",
     title: "Prompt Enhancer",
