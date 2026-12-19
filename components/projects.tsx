@@ -1,12 +1,8 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Image from "next/image"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Github, ExternalLink, Globe } from "lucide-react"
-import Link from "next/link"
-import { trackCustomButton } from "@/lib/click_analytics"
+import { SectionHeader } from "@/components/ui/section-header"
+import { ExternalLink } from "lucide-react"
 
 const projects = [
    {
@@ -16,7 +12,7 @@ const projects = [
   description: "An online platform to collect, moderate, and embed customer testimonials on your website.",
   image: "/testiwall.jpg",
   tags: ["Next.js", "TypeScript", "Tailwind CSS","PostgreSQL", "Prisma"],
-  demoUrl: "https://testiwall.kpatel.site/",
+  demoUrl: "https://testiwall.kpatelx.in/",
   githubUrl: "",
   features: [
     "Collect testimonials via shareable forms with customizable fields",
@@ -32,7 +28,7 @@ const projects = [
       "Transform your simple prompts into professional, comprehensive instructions that deliver better AI results",
     image: "/promptenhancer-kpatel-site.jpg",
     tags: ["Next.js", "Python", "FastAPI", "Tailwind CSS", "Gemini API", "Notion"],
-    demoUrl: "https://promptenhancer.kpatel.site/",
+    demoUrl: "https://promptenhancer.kpatelx.in/",
     githubUrl: "",
     extensionurl:"https://chromewebstore.google.com/detail/nlonkejlmohnncijcfdjfhjliajdbpgo?utm_source=item-share-cb",
     features: [
@@ -47,7 +43,7 @@ const projects = [
       "An online platform to analyze your website's security posture, SEO performance, Social Previews, and vulnerabilities with our AI-powered analysis engine.",
     image: "/secureanalyzer-kpatel-site.jpg",
     tags: ["Next.js", "Typescript", "Tailwind CSS"],
-    demoUrl: "https://secureanalyzer.kpatel.site/",
+    demoUrl: "https://secureanalyzer.kpatelx.in/",
     githubUrl: "",
     features: [
 
@@ -78,99 +74,33 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-10">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 className="text-3xl text-center font-bold mb-10">Projects</h2>
-
-        <div className="grid gap-10">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="grid md:grid-cols-2 gap-6 border rounded-xl overflow-hidden group"
-            >
-              <div className="overflow-hidden relative h-[300px] md:h-full border-b md:border-b-0 md:border-r">
-                <Image
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+    <section id="projects" className="border-t py-16 sm:py-20">
+      <SectionHeader title="Selected projects" description="Web applications I’ve built and shipped." />
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((project) => (
+          <article key={project.title} className="overflow-hidden rounded-xl border bg-card">
+            <div className="relative aspect-[16/9] overflow-hidden border-b bg-muted">
+              <Image src={project.image} alt={project.title + " preview"} fill
+                sizes="(max-width: 768px) 100vw, 450px" className="object-cover" />
+            </div>
+            <div className="space-y-4 p-5 sm:p-6">
+              <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
+              <p className="text-sm leading-6 text-muted-foreground">{project.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag) => <span key={tag} className="rounded-md bg-muted px-2 py-1 text-xs">{tag}</span>)}
               </div>
-
-              <div className="p-6 space-y-4">
-                <h3 className="text-xl font-bold">{project.title}</h3>
-                <p className="text-muted-foreground">{project.description}</p>
-
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, idx) => (
-                    <Badge key={idx} variant="secondary">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-
-                <div className="space-y-2">
-                  <h4 className="font-semibold">Key Features:</h4>
-                  <ul className="list-disc pl-5 space-y-1">
-                    {project.features.map((feature, idx) => (
-                      <li key={idx} className="text-sm">
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex gap-3 pt-2">
-                  <Button size="sm" onClick={() => trackCustomButton(`Project: ${project.title} - Live Demo`)} >
-                    <Link
-                      href={project.demoUrl}
-                      className="flex items-center"
-                      target="_blank"
-                    >
-                      <ExternalLink className="mr-2 h-4 w-4" /> Live
-                    </Link>
-                  </Button>
-                  {
-                    project.extensionurl && (
-                      <Button size="sm" variant="default" onClick={() => trackCustomButton(`Project: ${project.title} - Chrome Extension`)}>
-                        <Link
-                          href={project.extensionurl}
-                          className="flex items-center"
-                          target="_blank"
-                        >
-                          <Globe className="mr-2 h-4 w-4" /> Chrome Extension
-                        </Link>
-                      </Button>
-                    )
-                  }
-                  {
-                    project.githubUrl && (
-                      <Button size="sm" variant="outline">
-                        <Link
-                          href={project.githubUrl}
-                          className="flex items-center"
-                          target="_blank"
-                        >
-                          <Github className="mr-2 h-4 w-4" /> Code
-                        </Link>
-                      </Button>
-                    )
-                  }
-                </div>
+              <div className="flex flex-wrap gap-4 border-t pt-4 text-sm font-medium">
+                <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                  Live demo <ExternalLink className="h-4 w-4" />
+                </a>
+                {project.extensionurl && <a href={project.extensionurl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                  Chrome extension <ExternalLink className="h-4 w-4" />
+                </a>}
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   )
 }
