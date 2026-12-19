@@ -8,7 +8,7 @@ import CertificationsSectionx from "@/components/certifications2"
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-5xl" style={{ fontFamily: "var(--font-roboto-flex), Arial, sans-serif" }}>
+    <div className="mx-auto max-w-5xl">
       <Hero />
       <Skills />
       <Experience />

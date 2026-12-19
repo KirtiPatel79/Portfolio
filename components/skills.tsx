@@ -1,5 +1,6 @@
 "use client"
 
+import { motion } from "framer-motion"
 import { FaBootstrap, FaCss3, FaGitAlt, FaGithub, FaHtml5, FaJs, FaReact } from "react-icons/fa";
 import { SiGraphql, SiJquery, SiSass,SiPostgresql,SiUmbraco,SiSourcetree,SiBitbucket,SiJira  } from "react-icons/si";
 import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
@@ -44,24 +45,107 @@ const skillCategories = [
 ]
 
 export default function Skills() {
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
   return (
-    <section id="skills" className="border-t py-16 sm:py-20">
-      <h2 className="text-3xl font-semibold tracking-tight">Technical skills</h2>
-      <p className="mt-2 text-muted-foreground">Tools I use across my work.</p>
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
-        {skillCategories.map((category) => (
-          <div key={category.title} className="border-t pt-4">
-            <h3 className="mb-4 font-semibold">{category.title}</h3>
-            <div className="flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <span key={skill.name} className="inline-flex items-center gap-2 rounded-md border bg-muted/40 px-2.5 py-1.5 text-sm">
-                  {skill.icon}{skill.name}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+    <section id="skills" className="py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        <motion.h2
+          className="text-3xl font-bold mb-6 text-center"
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          My Skills
+        </motion.h2>
+        <motion.p
+          className="text-muted-foreground mb-10 text-center "
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          Technologies and tools I've worked with throughout my projects and experience
+        </motion.p>
+
+        <motion.div
+          className="grid gap-10"
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+        >
+          {skillCategories.map((category, index) => (
+            <motion.div
+              key={index}
+              variants={item}
+            >
+              <motion.h3
+                className="text-xl font-semibold mb-4"
+                whileHover={{
+                  x: 5,
+                  transition: { type: "spring", stiffness: 300 }
+                }}
+              >
+                {category.title}
+              </motion.h3>
+               <div className="flex flex-wrap gap-3">
+                 {category.skills.map((skill, idx) => (
+                   <motion.div
+                     key={idx}
+                     className="group"
+                     initial={{ opacity: 0, y: 20 }}
+                     whileInView={{ opacity: 1, y: 0 }}
+                     viewport={{ once: true }}
+                     transition={{ duration: 0.3, delay: 0.1 * idx }}
+                   >
+                     <motion.div
+                       className={`
+                         px-4 py-2 rounded-md bg-muted/50 border border-border/50
+                         flex items-center gap-2 text-sm font-medium min-h-[40px]
+                         group-hover:bg-muted group-hover:border-border
+                         transition-all duration-300 cursor-default
+                       `}
+                       whileHover={{
+                         scale: 1.02,
+                         transition: { type: "spring", stiffness: 300 }
+                       }}
+                     >
+                       <span className={`flex-shrink-0 ${!skill.name ? 'text-lg ' : ''}`}>
+                         {skill.icon}
+                       </span>
+                       {skill.name && (
+                         <span className="text-foreground">
+                           {skill.name}
+                         </span>
+                       )}
+                     </motion.div>
+                   </motion.div>
+                 ))}
+               </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

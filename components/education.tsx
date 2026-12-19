@@ -1,44 +1,62 @@
+"use client"
+
+import { motion } from "framer-motion"
 import Image from "next/image"
-import { SectionHeader } from "@/components/ui/section-header"
+import { Calendar, Award, MapPin } from "lucide-react"
 
 const education = [
   {
     institution: "Technische Universität Ilmenau",
     logo: "/tuIlmenau.png",
     degree: "M.Sc. Research in Computer and Systems Engineering",
-    period: "Oct 2026 – Present",
+    period: "Oct 2026 - Now",
     location: "Ilmenau, Germany",
   },
   {
     institution: "Parul University",
     logo: "/parul.webp",
     degree: "Bachelor of Technology in Information Technology",
-    period: "Oct 2020 – May 2024",
+    period: "Oct 2020 - May 2024",
+    gpa: "CGPA: 7.93/10",
     location: "Vadodara, Gujarat",
-    gpa: "CGPA 7.93/10",
   },
 ]
 
 export default function Education() {
   return (
-    <section id="education" className="border-t py-16 sm:py-20">
-      <SectionHeader title="Education" description="My academic background." align="left" />
-      <div className="divide-y divide-border border-y border-border">
-        {education.map((item) => (
-          <article key={item.institution} className="grid gap-5 py-7 sm:grid-cols-[112px_1fr_auto] sm:items-center">
-            <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-slate-200 bg-white p-2.5">
-              <Image src={item.logo} alt={item.institution + " logo"} width={92} height={44}
-                className="h-full w-full object-contain" />
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold tracking-tight">{item.institution}</h3>
-              <p className="mt-1 text-muted-foreground">{item.degree}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{item.location}{item.gpa && " · " + item.gpa}</p>
-            </div>
-            <p className="text-sm text-muted-foreground sm:self-start sm:pt-1">{item.period}</p>
-          </article>
-        ))}
-      </div>
+    <section id="education" className="py-20">
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold mb-4">Education &amp; Learning</h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            My academic foundation and continuous learning journey in technology
+          </p>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          {education.map((edu, index) => (
+            <motion.article key={edu.institution}
+              initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.2 }}
+              className="bg-card border rounded-2xl p-4 sm:p-6 lg:p-8 shadow-sm hover:shadow-lg transition-shadow">
+              <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-6">
+                <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-xl border bg-white p-2">
+                  <Image src={edu.logo} alt={edu.institution + " logo"} width={96} height={48}
+                    className="h-full w-full object-contain" />
+                </div>
+                <div className="text-center sm:text-left">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-2">{edu.institution}</h3>
+                  <p className="text-base sm:text-lg text-muted-foreground">{edu.degree}</p>
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground sm:justify-start">
+                    <span className="flex items-center gap-2"><Calendar className="h-4 w-4" />{edu.period}</span>
+                    <span className="flex items-center gap-2"><MapPin className="h-4 w-4" />{edu.location}</span>
+                    {edu.gpa && <span className="flex items-center gap-2"><Award className="h-4 w-4" />{edu.gpa}</span>}
+                  </div>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </motion.div>
     </section>
   )
 }
