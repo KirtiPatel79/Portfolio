@@ -1,9 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface GradientBorderCardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface GradientBorderCardProps extends Omit<HTMLMotionProps<"div">, "animate"> {
   children: React.ReactNode;
   /** Use gradient border (primary → muted) */
   gradient?: boolean;
@@ -22,7 +22,7 @@ export function GradientBorderCard({
   animate = true,
   ...props
 }: GradientBorderCardProps) {
-  const Wrapper = animate ? motion.div : "div";
+
   const wrapperProps = animate
     ? {
         initial: { opacity: 0, y: 12 },
@@ -33,7 +33,7 @@ export function GradientBorderCard({
     : {};
 
   return (
-    <Wrapper
+    <motion.div
       className={cn(
         "rounded-xl p-[1px]",
         gradient &&
@@ -47,6 +47,6 @@ export function GradientBorderCard({
       <div className="h-full w-full rounded-xl bg-card text-card-foreground shadow-sm">
         {children}
       </div>
-    </Wrapper>
+    </motion.div>
   );
 }

@@ -11,7 +11,7 @@ import { trackCustomButton } from "@/lib/click_analytics"
 
 import Image from "next/image"
 import { SectionHeader } from "@/components/ui/section-header"
-import { ExternalLink } from "lucide-react"
+
 
 const projects = [
    {
