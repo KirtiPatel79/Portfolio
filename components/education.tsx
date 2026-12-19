@@ -7,14 +7,14 @@ import { Calendar, Award, MapPin } from "lucide-react"
 const education = [
   {
     institution: "Technische Universität Ilmenau",
-    logo: "/tuIlmenau.png",
+    logo: "/tu-ilmenau-square.png",
     degree: "M.Sc. Research in Computer and Systems Engineering",
     period: "Oct 2026 - Now",
     location: "Ilmenau, Germany",
   },
   {
     institution: "Parul University",
-    logo: "/parul.webp",
+    logo: "/parul-square.webp",
     degree: "Bachelor of Technology in Information Technology",
     period: "Oct 2020 - May 2024",
     gpa: "CGPA: 7.93/10",
@@ -39,9 +39,9 @@ export default function Education() {
               viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.2 }}
               className="bg-card border rounded-2xl p-4 sm:p-6 lg:p-8 shadow-sm hover:shadow-lg transition-shadow">
               <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-6">
-                <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-xl border bg-white p-2">
-                  <Image src={edu.logo} alt={edu.institution + " logo"} width={96} height={48}
-                    className="h-full w-full object-contain" />
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-border sm:h-24 sm:w-24">
+                  <Image src={edu.logo} alt={edu.institution + " logo"} width={320} height={320}
+                    className="h-full w-full object-cover" />
                 </div>
                 <div className="text-center sm:text-left">
                   <h3 className="text-xl sm:text-2xl font-bold mb-2">{edu.institution}</h3>
